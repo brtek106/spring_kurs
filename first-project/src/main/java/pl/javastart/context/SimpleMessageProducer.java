@@ -1,7 +1,8 @@
 package pl.javastart.context;
 
-public class SimpleMessageProducer {
-    String getMessage() {
+public class SimpleMessageProducer implements MessageProducer {
+    @Override
+    public String getMessage() {
         return "Example message " + System.currentTimeMillis();
     }
 }
