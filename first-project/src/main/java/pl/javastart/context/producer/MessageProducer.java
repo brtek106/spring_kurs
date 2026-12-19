@@ -1,5 +1,5 @@
 package pl.javastart.context.producer;
 
-interface MessageProducer {
+public interface MessageProducer {
     String getMessage();
 }
