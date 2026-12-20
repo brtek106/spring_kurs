@@ -4,3 +4,7 @@ spring:
     charset: UTF-8
   profiles:
     active: console
+
+app:
+  message:
+    decorator: UPPERCASE
