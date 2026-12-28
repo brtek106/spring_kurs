@@ -16,7 +16,15 @@ public class BikeRepository {
 
     @Transactional
     public void save(Bike bike) {
-        entityManager.persist(bike);
+        if (exists(bike)) {
+            entityManager.merge(bike);
+        } else {
+            entityManager.persist(bike);
+        }
+    }
+
+    private boolean exists(Bike bike) {
+        return entityManager.find(Bike.class, bike.getId()) != null;
     }
 
     public Optional<Bike> findById(Long id) {
